@@ -36,7 +36,7 @@ OES is the cheapest in-situ sensor on a plasma etch tool: a fibre on a viewport 
 
   Gas-mix classification is 99.6 % accurate.
 - **How the split is made changes the answer.** With random (run-grouped) splits, Ar flow looks predictable (R² 0.68). Holding out whole blocks of time drops it to 0.12. The flows sweep slowly, so a random split lets the model match a test step to near-identical neighbours. ICP power, pressure and O2 fraction barely move under the stricter split, so that information really is in the spectrum.
-- **Gradient boosting on a laptop CPU nearly matches the authors' GPU-trained deep generative model** for DC bias, on their own split:
+- **With the settings included, gradient boosting on a laptop CPU nearly matches the authors' GPU-trained deep generative model** for DC bias, on their own split:
 
   | Inputs | Authors' MAE | This project's MAE |
   |---|---|---|
@@ -44,7 +44,7 @@ OES is the cheapest in-situ sensor on a plasma etch tool: a fibre on a viewport 
   | Settings alone | 0.083 | 0.081 |
   | Spectrum | 0.034 (spectrum + image) | 0.052 (spectrum only) |
 
-- **A data quirk, found and handled.** The dataset authors scaled every spectrum to 0–1. An unlogged background level left over from that scaling dominates a naive PCA (75 % of the variance in pure Ar). The PCA maps here remove it.
+- **A data quirk, found and handled.** The dataset authors scaled every spectrum to 0–1. Even so, the level between the lines varies from step to step, nothing in the tool log explains it in pure Ar or O2, and it dominates a naive PCA (75 % of the variance in pure Ar). The PCA maps here remove it.
 
 **Interactive explorer:** [`docs/index.html`](docs/index.html) is a single self-contained page (no network needed). It covers spectra and line tables per gas mix, line-ratio trends, a clickable PCA map that rebuilds the spectrum behind any point, and every prediction result. To view it, open the file in a browser, or publish it with GitHub Pages (*Settings → Pages → Deploy from branch → `main`, folder `/docs`*).
 
@@ -187,7 +187,7 @@ python -m pytest                  # unit tests (line assignment, run-grouped spl
 | Option | Effect |
 |---|---|
 | `--synthetic` | Small synthetic stand-in with the same layout; outputs go to `data/synthetic/outputs/`. |
-| `--sample 0.05` | Downloads a random 5 % of the archive's xz blocks (about 2.4 GB) for a quick look at real data. |
+| `--sample 0.05` | Downloads a random 5 % of the archive's xz blocks (under 3 GB) for a quick look at real data; `--sample 0.01` runs end to end in about 4 minutes. |
 | `--data-dir PATH` or `PLASMA_OES_DATA` | Where the data lives (default `./data`). |
 | `--from-stage S`, `--until S` | Rerun part of the pipeline: `download`, `extract`, `dataset`, `lines`, `pca`, `predict`, `figures`, `explorer`. Finished stages are skipped. |
 | `--max-steps N` | Recipe steps in the prediction survey (default 10,000). |
