@@ -187,7 +187,9 @@ def build_explorer(ctx, force: bool = False) -> Path:
 
     data = build_data(ctx)
     payload = json.dumps(data, separators=(",", ":"), allow_nan=False).replace("</", "<\\/")
-    html = TEMPLATE.replace("__PLOTLY_JS__", get_plotlyjs()).replace("__DATA_JSON__", payload)
+    block = f"{int((data.get('dataset') or {}).get('block_frames', 5000)):,}"
+    html = (TEMPLATE.replace("__BLOCK__", block).replace("__PLOTLY_JS__", get_plotlyjs())
+            .replace("__DATA_JSON__", payload))
     out = ctx.docs / "index.html"
     out.write_text(html, encoding="utf-8")
     (ctx.docs / ".nojekyll").write_text("")
@@ -357,7 +359,7 @@ footer { color: var(--ink2); font-size: 13px; max-width: 1200px; margin: 0 auto;
   <div class="card">
     <h2>Reading the settings from the spectrum</h2>
     <p class="sub">Gradient boosting on 50 principal components of the square-root spectrum. Every split keeps each
-      5-frame recipe step whole. The time-blocked split also holds out whole stretches of 5,000 frames. Flows are scored
+      5-frame recipe step whole. The time-blocked split also holds out whole stretches of __BLOCK__ frames. Flows are scored
       only inside the gas mixes that use that gas.</p>
     <div class="controls"><label>Metric <select id="prMetric"><option value="r2">R² (1 = perfect)</option><option value="mae_pct_full_scale">MAE, % of full scale</option></select></label></div>
     <div id="prBars" class="plot"></div>
@@ -406,7 +408,7 @@ const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n
 const fmt = (v, d) => (v === null || v === undefined || Number.isNaN(v)) ? "–" : Number(v).toFixed(d === undefined ? 3 : d);
 const fmtInt = (v) => (v === null || v === undefined || !Number.isFinite(Number(v))) ? "–" : Number(v).toLocaleString("en-US");
 const esc = (s) => String(s === null || s === undefined ? "" : s).replace(/[&<>"']/g, (c) => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
-const SCHEME = {authors: "authors' split", step: "grouped by recipe step", block: "time-blocked (5,000-frame blocks)"};
+const SCHEME = {authors: "authors' split", step: "grouped by recipe step", block: "time-blocked (__BLOCK__-frame blocks)"};
 const SHORT = {icp_power: "ICP power", table_power: "Table power", pressure: "Pressure", ar_flow: "Ar flow",
   o2_flow: "O2 flow", cf4_flow: "CF4 flow", sf6_flow: "SF6 flow", o2_fraction: "O2 fraction", dc_bias: "DC bias"};
 const MODEL = {hgb: "gradient boosting (spectrum)", ridge: "ridge, linear (spectrum)", mlp: "small neural net (spectrum)",
@@ -686,7 +688,7 @@ function about() {
   <li><b>Lines.</b> Peaks of the mean spectrum of each mix, matched to the <a href="${D.links.nist}">NIST Atomic Spectra Database</a> lines of elements that can be in the chamber (feed gases, Si from the wafer, H and N impurities), ranked by NIST intensity and wavelength distance, with a per-session wavelength offset removed first. Resolution ≈ ${fwv.length ? fmt(Math.min(...fwv), 1) + "–" + fmt(Math.max(...fwv), 1) : "?"} nm FWHM, so close lines blend.</li>
   <li><b>PCA.</b> Background-subtracted spectra on a linear scale, one PCA across all mixes (equal frames per mix) and one inside each mix.</li>
   <li><b>Prediction.</b> Square-root spectra → 50 principal components (fitted on training data only) → gradient boosting, ridge or a small neural net (scikit-learn, laptop CPU). Gas mix by logistic regression.</li>
-  <li><b>Splits.</b> A <i>run</i> is one 5-frame recipe step; no split ever puts frames of one step on both sides. The authors' own split already does this; the time-blocked split also holds out 5,000-frame blocks, so neighbouring steps (pressure and flows sweep slowly) cannot help.</li>
+  <li><b>Splits.</b> A <i>run</i> is one 5-frame recipe step; no split ever puts frames of one step on both sides. The authors' own split already does this; the time-blocked split also holds out __BLOCK__-frame blocks, so neighbouring steps (pressure and flows sweep slowly) cannot help.</li>
   </ul>
   <h2>Limitations</h2>
   <ul class="findings">

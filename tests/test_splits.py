@@ -61,3 +61,10 @@ def test_target_masks(frames):
     mixed_o2 = target_mask(frames, "O2+")
     assert "O2" not in set(frames.loc[mixed_o2, "gas_mix"])
     assert target_mask(frames, "dc_ok").sum() == frames["dc_ok"].sum()
+
+
+def test_time_blocks_are_5000_frames_on_real_data_and_shrink_on_small_data():
+    from plasma_oes.dataset import block_frames
+    assert block_frames(812_500) == 5000                  # 163 blocks on the real timeline
+    small = block_frames(5_995)                           # the synthetic stand-in
+    assert small % 5 == 0 and 25 <= small < 5000 and 5_995 // small >= 100

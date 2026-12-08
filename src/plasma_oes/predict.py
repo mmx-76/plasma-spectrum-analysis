@@ -179,8 +179,11 @@ def run_scheme(X: np.ndarray, df: pd.DataFrame, scheme: str, seed: int, log) -> 
         sc = StandardScaler().fit(Ztr)
         Str, Ste = sc.transform(Ztr), sc.transform(Zte)
 
-        clf = LogisticRegression(max_iter=3000, C=1.0).fit(Str, y_cls[tr])
-        cls_pred[te] = clf.predict(Ste)
+        if len(np.unique(y_cls[tr])) >= 2:
+            clf = LogisticRegression(max_iter=3000, C=1.0).fit(Str, y_cls[tr])
+            cls_pred[te] = clf.predict(Ste)
+        else:
+            log(f"[predict] {scheme}: fold {k + 1} trains on a single gas mix; gas-mix classifier skipped")
 
         for target, (rule, _, _) in TARGETS.items():
             m = target_mask(df, rule)
@@ -216,12 +219,13 @@ def run_scheme(X: np.ndarray, df: pd.DataFrame, scheme: str, seed: int, log) -> 
                      **regression_metrics(df[target].to_numpy(float)[m], p[m], fs, fold_id[m])})
     tested = cls_pred != ""
     yt, pt = y_cls[tested], cls_pred[tested].astype(str)
+    ok = bool(tested.any())
     cls = {"scheme": scheme, "model": "logistic", "n": int(tested.sum()), "folds": len(folds),
-           "accuracy": float(accuracy_score(yt, pt)),
-           "balanced_accuracy": float(balanced_accuracy_score(yt, pt)),
-           "macro_f1": float(f1_score(yt, pt, average="macro")),
+           "accuracy": float(accuracy_score(yt, pt)) if ok else np.nan,
+           "balanced_accuracy": float(balanced_accuracy_score(yt, pt)) if ok else np.nan,
+           "macro_f1": float(f1_score(yt, pt, average="macro")) if ok else np.nan,
            "steps_on_both_sides": steps_shared(df, folds)}
-    cm = confusion_matrix(yt, pt, labels=mixes)
+    cm = confusion_matrix(yt, pt, labels=mixes) if ok else np.zeros((len(mixes), len(mixes)), int)
     return {"regression": rows, "classification": cls, "confusion": (mixes, cm)}, preds
 
 
@@ -364,7 +368,7 @@ def run_prediction(ctx, force: bool = False) -> None:
     dc = reg[reg["target"] == "dc_bias"].pivot_table(index="model", columns="scheme", values="mae")
     comp = {
         "authors_reported": AUTHORS_REPORTED,
-        "full_scale": full.to_dict("records"),
+        "full_scale": json.loads(full.to_json(orient="records")),          # NaN -> null (valid JSON)
         "survey_dc_bias_mae": {m: {s: round(float(v), 4) for s, v in r.items() if np.isfinite(v)}
                                for m, r in dc.iterrows()},
         "survey_frames": int(reg["n"].max()) if len(reg) else 0,

@@ -74,7 +74,7 @@
       "r2": 0.5279796086293245,
       "mae_pct_full_scale": 12.850242484160848,
       "median_gap_to_train_frames": 2.0,
-      "fit_seconds": NaN
+      "fit_seconds": null
     },
     {
       "split": "block",
@@ -130,7 +130,7 @@
       "r2": 0.5490110455043291,
       "mae_pct_full_scale": 12.90940719199851,
       "median_gap_to_train_frames": 1551.0,
-      "fit_seconds": NaN
+      "fit_seconds": null
     }
   ],
   "survey_dc_bias_mae": {

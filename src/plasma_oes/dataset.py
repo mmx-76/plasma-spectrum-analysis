@@ -8,7 +8,7 @@ Columns added here:
     index      chronological frame number (0 ... 812,499)
     step       recipe step = index // 5 (the "run" used for grouped splits)
     pos        frame position inside its step (0 = transition frame)
-    block      index // 5000, used for the stricter blocked split
+    block      index // block_frames (5,000 on the real data), for the time-blocked split
     gas_mix    which gases flow (per step, from median flows)
     plasma_on  ICP power above 5 % of full scale
     dc_ok      DC-bias reading below its 1.0 ceiling
@@ -31,6 +31,13 @@ from .config import (DC_SATURATION, FRAMES_PER_STEP, GAS_MIX_ORDER, GAS_ON_THRES
 GASES = (("Ar", "Ar_FLOW"), ("CF4", "CF4_FLOW"), ("SF6", "SF6_FLOW"), ("O2", "O2_FLOW"))
 BLOCK_FRAMES = 5000
 MIN_CLASS_SHARE = 0.005
+
+
+def block_frames(span: int) -> int:
+    """Frames per time block: 5,000 on the real timeline (163 blocks). A short timeline (the synthetic
+    stand-in) gets smaller blocks of whole steps, so there are still about 160 of them."""
+    per = FRAMES_PER_STEP * (span // 160 // FRAMES_PER_STEP)
+    return int(min(BLOCK_FRAMES, max(5 * FRAMES_PER_STEP, per)))
 
 
 # ------------------------------------------------------------ table storage --
@@ -79,7 +86,7 @@ def read_logs(extracted: Path) -> pd.DataFrame:
     return log
 
 
-def build_steps(log: pd.DataFrame) -> pd.DataFrame:
+def build_steps(log: pd.DataFrame, block: int = BLOCK_FRAMES) -> pd.DataFrame:
     log = log.assign(step=log["index"] // FRAMES_PER_STEP)
     cols = list(TOOL_COLUMNS[1:])
     steps = log.groupby("step")[cols].median()
@@ -90,7 +97,7 @@ def build_steps(log: pd.DataFrame) -> pd.DataFrame:
     share = pd.Series(labels).map(pd.Series(labels).value_counts(normalize=True)).to_numpy()
     labels = np.where(share < MIN_CLASS_SHARE, "other", labels)
     steps["gas_mix"] = labels
-    steps["block"] = steps["first_index"] // BLOCK_FRAMES
+    steps["block"] = steps["first_index"] // block
     return add_physical_units(steps)
 
 
@@ -102,7 +109,8 @@ def build_tables(paths: DataPaths, force: bool = False, log: Callable[[str], Non
         log("[dataset] tables exist, skipping")
         return
     logs = read_logs(paths.extracted)
-    steps = build_steps(logs)
+    bf = block_frames(int(logs["index"].max()) + 1)
+    steps = build_steps(logs, bf)
     with np.load(paths.extracted / "frames.npz", allow_pickle=False) as z:
         frames = pd.DataFrame(z["tool"], columns=list(TOOL_COLUMNS))
         frames.insert(0, "row", z["row"])
@@ -111,14 +119,14 @@ def build_tables(paths: DataPaths, force: bool = False, log: Callable[[str], Non
     frames["index"] = frames["index"].round().astype(np.int64)
     frames["step"] = frames["index"] // FRAMES_PER_STEP
     frames["pos"] = frames["index"] % FRAMES_PER_STEP
-    frames["block"] = frames["index"] // BLOCK_FRAMES
+    frames["block"] = frames["index"] // bf
     frames = frames.merge(steps[["step", "gas_mix"]], on="step", how="left")
     frames["plasma_on"] = frames["RF2_NET"] > PLASMA_OFF_ICP
     frames["dc_ok"] = frames["DC_BIAS"] < DC_SATURATION
     frames = add_physical_units(frames)
     frames = frames.sort_values("index").reset_index(drop=True)
 
-    # how leaky is the authors' frame-level split? (computed on the complete CSV logs)
+    # do any recipe steps straddle the authors' train/test split? (complete CSV logs; none do)
     lg = logs.assign(step=logs["index"] // FRAMES_PER_STEP)
     train_steps = set(lg.loc[lg["split"] == "train", "step"])
     test = lg[lg["split"] == "test"]
@@ -129,7 +137,7 @@ def build_tables(paths: DataPaths, force: bool = False, log: Callable[[str], Non
     summary = {
         "frames_in_logs": int(len(logs)), "frames_extracted": int(len(frames)),
         "recipe_steps": int(len(steps)), "frames_per_step": FRAMES_PER_STEP,
-        "blocks_of_5000_frames": int(steps["block"].nunique()),
+        "block_frames": bf, "time_blocks": int(steps["block"].nunique()),
         "gas_mix_frames": {k: int(v) for k, v in frames["gas_mix"].value_counts().items()},
         "gas_mix_steps": {k: int(v) for k, v in steps["gas_mix"].value_counts().items()},
         "authors_split_frames": {k: int(v) for k, v in logs["split"].value_counts().items()},

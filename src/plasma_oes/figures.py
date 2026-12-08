@@ -35,7 +35,13 @@ SHORT = {"icp_power": "ICP power", "table_power": "Table power", "pressure": "Pr
          "o2_flow": "O2 flow", "cf4_flow": "CF4 flow", "sf6_flow": "SF6 flow", "o2_fraction": "O2 fraction",
          "dc_bias": "DC bias"}
 SCHEME_NAMES = {"authors": "authors' split (random recipe steps)", "step": "5-fold, grouped by recipe step",
-                "block": "5-fold, grouped by 5,000-frame time block"}
+                "block": "5-fold, grouped by {bf}-frame time block"}
+
+
+def block_frames_of(ctx) -> int:
+    """Frames per time block used by this run (5,000 on the real data)."""
+    p = ctx.paths.processed / "dataset_summary.json"
+    return int(json.loads(p.read_text()).get("block_frames", 5000)) if p.exists() else 5000
 
 
 @contextmanager
@@ -352,7 +358,7 @@ def fig_prediction_r2(ctx, out: Path) -> Path | None:
         for k, s in enumerate(schemes):
             r = reg[reg["scheme"] == s].set_index("target").reindex(targets)["r2"].clip(lower=0)
             ax.barh(y0 + (k - (len(schemes) - 1) / 2) * h, r, height=h * 0.85, color=colors[s],
-                    label=SCHEME_NAMES[s])
+                    label=SCHEME_NAMES[s].format(bf=f"{block_frames_of(ctx):,}"))
         ax.set_yticks(y0, [SHORT[t] for t in targets])
         ax.invert_yaxis()
         ax.set_xlim(0, 1)
