@@ -9,7 +9,8 @@ These rules come from the project owner. They apply to any agent or person worki
 
 ## Git
 - Commit after each meaningful step, with clear messages.
-- If the GitHub CLI (`gh`) is available, create a **private** GitHub repo and push. Otherwise leave the owner the push command.
+- No `Co-Authored-By` lines or other AI attribution in commit messages or pull request descriptions. Commits are authored as "Max M" only.
+- The repository is <https://github.com/mmx-76/plasma-spectrum-analysis> (public). Push to `origin main`.
 - Never commit data. `data/` is in `.gitignore`. Only small derived results (figures, metrics tables, the HTML explorer) are committed.
 
 ## Data handling
