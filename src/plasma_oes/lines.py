@@ -51,14 +51,26 @@ KEY_LINES = [
     ("N I 746.8", "N I", 746.831),
 ]
 
-# Band heads (nm) of common molecular emitters, for tentative labels only
-# (R. W. B. Pearse & A. G. Gaydon, The Identification of Molecular Spectra).
+# Band heads (nm) of common molecular emitters, for tentative labels only, with the elements each
+# needs (R. W. B. Pearse & A. G. Gaydon, The Identification of Molecular Spectra).
 MOLECULAR_HEADS = [
-    ("OH A-X (0,0)", 306.4), ("OH A-X (0,0)", 309.0), ("N2 C-B (0,0)", 337.1), ("N2 C-B (0,1)", 357.7),
-    ("N2 C-B (0,2)", 380.5), ("CN B-X (0,0)", 388.3), ("N2+ B-X (0,0)", 391.4), ("CH A-X (0,0)", 431.4),
-    ("CO B-A (0,0)", 451.1), ("C2 d-a (1,0)", 473.7), ("CO B-A (0,1)", 483.5), ("C2 d-a (0,0)", 516.5),
-    ("CO B-A (0,2)", 519.8), ("CO B-A (0,3)", 561.0), ("C2 d-a (0,1)", 563.6),
+    ("OH A-X (0,0)", 306.4, {"O", "H"}), ("OH A-X (0,0)", 309.0, {"O", "H"}),
+    ("N2 C-B (0,0)", 337.1, {"N"}), ("N2 C-B (0,1)", 357.7, {"N"}), ("N2 C-B (0,2)", 380.5, {"N"}),
+    ("CN B-X (0,0)", 388.3, {"C", "N"}), ("N2+ B-X (0,0)", 391.4, {"N"}), ("CH A-X (0,0)", 431.4, {"C", "H"}),
+    ("CO B-A (0,0)", 451.1, {"C", "O"}), ("CO B-A (0,1)", 483.5, {"C", "O"}), ("CO B-A (0,2)", 519.8, {"C", "O"}),
+    ("CO B-A (0,3)", 561.0, {"C", "O"}), ("CO B-A (0,4)", 607.9, {"C", "O"}), ("CO B-A (0,5)", 662.0, {"C", "O"}),
+    ("C2 d-a (3,2)", 469.8, {"C"}), ("C2 d-a (2,1)", 471.5, {"C"}), ("C2 d-a (1,0)", 473.7, {"C"}),
+    ("C2 d-a (2,2)", 509.8, {"C"}), ("C2 d-a (1,1)", 512.9, {"C"}), ("C2 d-a (0,0)", 516.5, {"C"}),
+    ("C2 d-a (2,3)", 554.1, {"C"}), ("C2 d-a (1,2)", 558.6, {"C"}), ("C2 d-a (0,1)", 563.6, {"C"}),
+    ("O2+ b-a", 525.8, {"O"}), ("O2+ b-a", 559.7, {"O"}), ("O2+ b-a", 597.3, {"O"}), ("O2+ b-a", 602.6, {"O"}),
 ]
+
+
+def molecular_heads(mix: str) -> list[tuple[str, float]]:
+    """Band heads of molecules that can form from the elements present in this mix."""
+    allowed = allowed_elements(mix)
+    return [(name, head) for name, head, need in MOLECULAR_HEADS if need <= allowed]
+
 
 SETTINGS = ["icp_power", "table_power", "pressure", "ar_flow", "o2_flow", "cf4_flow", "sf6_flow",
             "o2_fraction", "dc_bias"]
@@ -111,7 +123,8 @@ def _best_atomic(lam: float, pool: pd.DataFrame, tol: float, sigma: float) -> di
     if not len(c):
         return None
     d = c["wavelength_nm"] - lam
-    score = np.log10(c["rel_intensity"] + 1) - 0.5 * (d / sigma) ** 2 + np.where(c["ion"] == "I", 0.7, 0.0)
+    score = (np.log10(c["rel_intensity"] + 1) - 0.5 * (d / sigma) ** 2 + np.where(c["ion"] == "I", 0.7, 0.0)
+             - np.where(c["element"].isin(ALWAYS), 1.0, 0.0))          # feed-gas lines before impurities
     c = c.assign(score=score).sort_values("score", ascending=False)
     best = c.iloc[0]
     alt = c[c["species"] != best["species"]]
@@ -128,19 +141,43 @@ def _best_atomic(lam: float, pool: pd.DataFrame, tol: float, sigma: float) -> di
     }
 
 
+def strongest_line_seen(peak_nm: np.ndarray, nist: pd.DataFrame, lo: float, hi: float,
+                        elements: set[str], near: float = 0.8) -> set[str]:
+    """Species of these elements whose strongest NIST lines in the spectrometer range (>= 80 % of
+    the species' top relative intensity) show up among the peaks. A weak line of a species whose
+    strongest line is missing is not credible (a faint H-epsilon line without H-alpha, say)."""
+    out = set()
+    sub = nist[nist["element"].isin(elements) & nist["wavelength_nm"].between(lo, hi) & (nist["rel_intensity"] > 0)]
+    for species, g in sub.groupby("species"):
+        top = g.loc[g["rel_intensity"] >= 0.8 * g["rel_intensity"].max(), "wavelength_nm"].to_numpy()
+        if len(peak_nm) and np.min(np.abs(peak_nm[:, None] - top[None, :])) <= near:
+            out.add(species)
+    return out
+
+
 def assign_peaks(peaks: pd.DataFrame, wl: np.ndarray, nist: pd.DataFrame, mix: str,
                  tol: float = 0.6, sigma: float = 0.25) -> pd.DataFrame:
-    """Label each peak: NIST atomic line, molecular band head (tentative), 2nd order, or unassigned."""
-    pool = nist[nist["element"].isin(allowed_elements(mix)) & (nist["rel_intensity"] > 0)]
+    """Label each peak: NIST atomic line, molecular band head (tentative), 2nd order, or unassigned.
+
+    `confidence` is "firm" for a neutral feed-gas line within 0.4 nm whose species' strongest line
+    is also seen, with no competing species of similar score and no molecular band head within 1 nm;
+    "tentative" for every other label (ion lines, impurities, band heads, close calls, 2nd order)."""
     lam_all = _interp_wl(peaks["pixel"].to_numpy(float), wl)
     heights = peaks["height"].to_numpy(float)
+    pool = nist[nist["element"].isin(allowed_elements(mix)) & (nist["rel_intensity"] > 0)]
+    lo, hi = float(wl.min()), float(wl.max())
+    feed = allowed_elements(mix) - ALWAYS
+    ok_imp = strongest_line_seen(lam_all, nist, lo, hi, ALWAYS)          # impurities must pass to be used
+    ok_feed = strongest_line_seen(lam_all, nist, lo, hi, feed)           # feed gases must pass to be "firm"
+    pool = pool[~pool["element"].isin(ALWAYS) | pool["species"].isin(ok_imp)]
+    heads = molecular_heads(mix)
     out = []
     for (_, p), lam in zip(peaks.iterrows(), lam_all):
         rec = {"gas_mix": mix, "peak_nm": round(float(lam), 3), "pixel": round(float(p["pixel"]), 2),
                "net_height": p["height"], "snr": round(float(p["snr"]), 1), "species": "", "nist_nm": np.nan,
                "delta_nm": np.nan, "alternative": "", "blend": False, "kind": "unassigned"}
         atomic = _best_atomic(float(lam), pool, tol, sigma)
-        mol = sorted((abs(h - lam), n, h) for n, h in MOLECULAR_HEADS if abs(h - lam) <= 0.8)
+        mol = sorted((abs(h - lam), n, h) for n, h in heads if abs(h - lam) <= 0.8)
         if mol and (atomic is None or abs(atomic["delta_nm"]) > 0.25):
             rec.update({"species": mol[0][1], "nist_nm": mol[0][2], "delta_nm": round(float(lam - mol[0][2]), 2),
                         "kind": "molecular band head (tentative)",
@@ -157,6 +194,12 @@ def assign_peaks(peaks: pd.DataFrame, wl: np.ndarray, nist: pd.DataFrame, mix: s
             label = tbl.at[j, "species"] or f"{lam_all[j]:.1f} nm peak"
             tbl.loc[i, ["species", "kind"]] = [f"{label} (2nd order)", "2nd diffraction order"]
             tbl.loc[i, "nist_nm"] = 2 * tbl.at[j, "nist_nm"] if np.isfinite(tbl.at[j, "nist_nm"]) else np.nan
+    element, ion = tbl["species"].str.split(" ").str[0], tbl["species"].str.split(" ").str[1]
+    head_nm = np.array([h for _, h in heads]) if heads else np.array([np.inf])
+    on_band = np.min(np.abs(lam_all[:, None] - head_nm[None, :]), axis=1) <= 1.0
+    firm = ((tbl["kind"] == "atomic line") & element.isin(feed) & (ion == "I") & tbl["species"].isin(ok_feed)
+            & (tbl["delta_nm"].abs() <= 0.4) & (tbl["alternative"] == "") & ~on_band)
+    tbl["confidence"] = np.where(firm, "firm", np.where(tbl["kind"] == "unassigned", "", "tentative"))
     return tbl
 
 
@@ -228,6 +271,23 @@ def refine_calibration(mean_spectra: dict[str, np.ndarray], nist: pd.DataFrame,
     return (pixel_wavelengths(poly) if better else wl0), info
 
 
+def line_fwhm(spec: np.ndarray, wl: np.ndarray) -> dict:
+    """Full width at half maximum of the strongest peak (baseline removed), by linear interpolation."""
+    net = spec - baseline(spec)
+    i = int(np.argmax(net))
+    half = net[i] / 2
+    lo = i
+    while lo > 0 and net[lo] > half:
+        lo -= 1
+    hi = i
+    while hi < len(net) - 1 and net[hi] > half:
+        hi += 1
+    left = np.interp(half, [net[lo], net[lo + 1]], [wl[lo], wl[lo + 1]])
+    right = np.interp(half, [net[hi], net[hi - 1]], [wl[hi], wl[hi - 1]])
+    return {"line_nm": round(float(wl[i]), 2), "fwhm_nm": round(float(right - left), 2),
+            "pixel_spacing_nm": round(float(np.median(np.diff(wl))), 3)}
+
+
 # --------------------------------------------------------- line intensities --
 def line_windows(wl: np.ndarray, centres_nm: list[float]) -> list[int]:
     return [int(round(float(np.interp(c, wl, np.arange(len(wl)))))) for c in centres_nm]
@@ -296,19 +356,23 @@ def run_line_analysis(ctx, force: bool = False) -> None:
         tbl, offsets[mix] = assign_with_offset(find_emission_peaks(mean_spectra[mix]), wl, nist, mix)
         tables.append(tbl)
     cal["offset_by_gas_mix_nm"] = {m: round(v, 3) for m, v in offsets.items()}
+    cal["fwhm_nm_of_strongest_line"] = {m: line_fwhm(mean_spectra[m], wl) for m in mixes}
+    ctx.log("[lines] resolution (FWHM of each mix's strongest line, nm): "
+            + ", ".join(f"{m} {v['fwhm_nm']}" for m, v in cal["fwhm_nm_of_strongest_line"].items()))
     (ctx.results / "wavelength_calibration.json").write_text(json.dumps(cal, indent=2))
     ctx.log("[lines] wavelength offset per gas mix (nm): " + ", ".join(f"{m} {v:+.2f}" for m, v in offsets.items()))
     lines_tbl = pd.concat(tables, ignore_index=True)
     lines_tbl["rel_height"] = lines_tbl.groupby("gas_mix")["net_height"].transform(lambda h: h / h.max()).round(4)
     lines_tbl.to_csv(out_lines, index=False)
     kinds = lines_tbl["kind"].value_counts().to_dict()
-    ctx.log(f"[lines] {len(lines_tbl)} peaks over {len(mixes)} gas mixes: {kinds}")
+    conf = lines_tbl["confidence"].replace("", "none").value_counts().to_dict()
+    ctx.log(f"[lines] {len(lines_tbl)} peaks over {len(mixes)} gas mixes: {kinds}; confidence {conf}")
 
     # 5) key lines that are actually detected somewhere
     found = []
     for label, sp, lam in KEY_LINES:
-        hit = lines_tbl[(lines_tbl["species"] == sp) & ((lines_tbl["nist_nm"] - lam).abs() < 0.8)
-                        & (lines_tbl["kind"] == "atomic line")]
+        near = ((lines_tbl["nist_nm"] - lam).abs() < 0.8) | ((lines_tbl["peak_nm"] - lam).abs() < 0.8)
+        hit = lines_tbl[(lines_tbl["species"] == sp) & near & (lines_tbl["kind"] == "atomic line")]
         if len(hit):
             found.append({"label": label, "species": sp, "nist_nm": lam,
                           "detected_in": ";".join(sorted(hit["gas_mix"].unique(), key=mixes.index)),

@@ -136,7 +136,8 @@ def run_pca(ctx, force: bool = False) -> None:
         sc = pm.transform(Xm).astype(np.float32)
         keep = rng.permutation(len(mm))[:SHOW_PER_MIX]
         within[mix] = {"evr": pm.explained_variance_ratio_, "scores": sc[keep], "index": mm["index"].to_numpy()[keep],
-                       "components": pm.components_[:3], "mean": pm.mean_}
+                       "components": pm.components_[:3], "mean": pm.mean_,
+                       "naive_pc1": naive[keep, 0].astype(np.float32), "background": bg_level[keep].astype(np.float32)}
         for k in range(3):
             for s in SETTINGS:
                 r = _rho(mm[s], sc[:, k])
@@ -174,6 +175,8 @@ def run_pca(ctx, force: bool = False) -> None:
         save[f"within{i}_evr"] = within[mix]["evr"]
         save[f"within{i}_components"] = within[mix]["components"].astype(np.float32)
         save[f"within{i}_mean"] = within[mix]["mean"].astype(np.float32)
+        save[f"within{i}_naive_pc1"] = within[mix]["naive_pc1"]
+        save[f"within{i}_background"] = within[mix]["background"]
     np.savez(out, **save)
 
     cum = np.cumsum(evr)
