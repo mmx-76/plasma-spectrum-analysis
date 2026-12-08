@@ -4,6 +4,8 @@
 
 The whole project runs in Python on a laptop CPU from public data. One command, `python run_all.py`, downloads the data and rebuilds every table, figure and the interactive explorer.
 
+**[Open the interactive explorer](https://mmx-76.github.io/plasma-spectrum-analysis/)** to browse the spectra, line trends, PCA map and prediction results.
+
 ![Mean emission spectrum of each gas mix, with the strongest identified lines](figures/fig2_mean_spectra.png)
 
 ## The question
@@ -46,7 +48,7 @@ OES is the cheapest in-situ sensor on a plasma etch tool: a fibre on a viewport 
 
 - **A data quirk, found and handled.** The dataset authors scaled every spectrum to 0–1. Even so, the level between the lines varies from step to step, nothing in the tool log explains it in pure Ar or O2, and it dominates a naive PCA (75 % of the variance in pure Ar). The PCA maps here remove it.
 
-**Interactive explorer:** [`docs/index.html`](docs/index.html) is a single self-contained page (no network needed). It covers spectra and line tables per gas mix, line-ratio trends, a clickable PCA map that rebuilds the spectrum behind any point, and every prediction result. To view it, open the file in a browser, or publish it with GitHub Pages (*Settings → Pages → Deploy from branch → `main`, folder `/docs`*).
+**Interactive explorer:** [open it online](https://mmx-76.github.io/plasma-spectrum-analysis/), or open [`docs/index.html`](docs/index.html) in any browser. It is a single self-contained page (no network needed). It covers spectra and line tables per gas mix, line-ratio trends, a clickable PCA map that rebuilds the spectrum behind any point, and every prediction result.
 
 ## Data
 
@@ -175,6 +177,8 @@ After the authors' 0–1 scaling, the level between the lines (about 0.5–0.7 %
 Needs Python 3.10+ and, for the real data, about 60 GB of free disk. Tested with Python 3.12 on Windows 11, CPU only (20 threads, 32 GB RAM).
 
 ```bash
+git clone https://github.com/mmx-76/plasma-spectrum-analysis.git
+cd plasma-spectrum-analysis
 python -m venv .venv
 .venv\Scripts\activate            # Windows (macOS/Linux: source .venv/bin/activate)
 python -m pip install -r requirements.txt
