@@ -584,7 +584,8 @@ function pca() {
       {x: idxIn.map((i) => g.pc1[i]), y: idxIn.map((i) => g.pc2[i]), customdata: idxIn, text: idxIn.map(hov), mode: "markers", type: "scattergl",
         marker: {size: 6, color: t.s1, line: {width: 1, color: t.surface}}, name: hi, hovertemplate: "%{text}<extra></extra>"}];
     title = "All gas mixes, one PCA";
-    Plotly.react("pcPlot", traces, layout(t, {title: {text: title, font: {size: 13, color: t.ink}, x: 0.01},
+    Plotly.react("pcPlot", traces, layout(t, {title: {text: title, font: {size: 13, color: t.ink}, x: 0.01, y: 0.985, yanchor: "top"},
+      margin: {l: 64, r: 16, t: 70, b: 52}, legend: {orientation: "h", x: 0, y: 1.0, yanchor: "bottom", font: {size: 12, color: t.ink}},
       xaxis: axis(t, {title: {text: `PC1 (${fmt(100 * P.evr[0], 0)} % of variance)`}}), yaxis: axis(t, {title: {text: `PC2 (${fmt(100 * P.evr[1], 0)} %)`}})}), CFG);
     const el = $("pcPlot");
     el.removeAllListeners && el.removeAllListeners("plotly_click");
