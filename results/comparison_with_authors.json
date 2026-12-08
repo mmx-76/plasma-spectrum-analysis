@@ -1,0 +1,170 @@
+{
+  "authors_reported": [
+    {
+      "inputs": "settings only (RF1, RF2, pressure)",
+      "model": "dense NN",
+      "dc_bias_mae": 0.0825,
+      "note": "validation MAE at the end of training (cells 30 and 49); no test score saved"
+    },
+    {
+      "inputs": "spectrum + camera image (64-d autoencoder latent)",
+      "model": "dense NN",
+      "dc_bias_mae": 0.034,
+      "note": "test MAE (cell 18)"
+    },
+    {
+      "inputs": "spectrum + camera image latent + settings",
+      "model": "dense NN",
+      "dc_bias_mae": 0.0107,
+      "note": "test MAE (cell 27)"
+    }
+  ],
+  "full_scale": [
+    {
+      "split": "authors",
+      "inputs": "settings only (RF1, RF2, pressure)",
+      "model": "gradient boosting",
+      "n_train": 637801,
+      "n_test": 79691,
+      "n": 79691,
+      "mae": 0.08134785114116354,
+      "rmse": 0.12568015180545752,
+      "r2": 0.7098305406311358,
+      "mae_pct_full_scale": 8.134785114116355,
+      "median_gap_to_train_frames": 2.0,
+      "fit_seconds": 4.0
+    },
+    {
+      "split": "authors",
+      "inputs": "spectrum (50 PCs)",
+      "model": "gradient boosting",
+      "n_train": 637801,
+      "n_test": 79691,
+      "n": 79691,
+      "mae": 0.052098538685029776,
+      "rmse": 0.07047526731303311,
+      "r2": 0.9087586355923609,
+      "mae_pct_full_scale": 5.209853868502978,
+      "median_gap_to_train_frames": 2.0,
+      "fit_seconds": 13.5
+    },
+    {
+      "split": "authors",
+      "inputs": "spectrum + settings",
+      "model": "gradient boosting",
+      "n_train": 637801,
+      "n_test": 79691,
+      "n": 79691,
+      "mae": 0.011623978560175644,
+      "rmse": 0.019036090985347892,
+      "r2": 0.9933430721315316,
+      "mae_pct_full_scale": 1.1623978560175643,
+      "median_gap_to_train_frames": 2.0,
+      "fit_seconds": 12.0
+    },
+    {
+      "split": "authors",
+      "inputs": "spectrum (50 PCs)",
+      "model": "ridge (linear)",
+      "n_train": 637801,
+      "n_test": 79691,
+      "n": 79691,
+      "mae": 0.12850242484160848,
+      "rmse": 0.16029546166240466,
+      "r2": 0.5279796086293245,
+      "mae_pct_full_scale": 12.850242484160848,
+      "median_gap_to_train_frames": 2.0,
+      "fit_seconds": NaN
+    },
+    {
+      "split": "block",
+      "inputs": "settings only (RF1, RF2, pressure)",
+      "model": "gradient boosting",
+      "n_train": 635211,
+      "n_test": 162004,
+      "n": 162004,
+      "mae": 0.08565804066748696,
+      "rmse": 0.13120395789071923,
+      "r2": 0.6974666638813829,
+      "mae_pct_full_scale": 8.565804066748695,
+      "median_gap_to_train_frames": 1551.0,
+      "fit_seconds": 4.4
+    },
+    {
+      "split": "block",
+      "inputs": "spectrum (50 PCs)",
+      "model": "gradient boosting",
+      "n_train": 635211,
+      "n_test": 162004,
+      "n": 162004,
+      "mae": 0.06272507484100108,
+      "rmse": 0.08627599519465658,
+      "r2": 0.8691844656964631,
+      "mae_pct_full_scale": 6.272507484100108,
+      "median_gap_to_train_frames": 1551.0,
+      "fit_seconds": 13.3
+    },
+    {
+      "split": "block",
+      "inputs": "spectrum + settings",
+      "model": "gradient boosting",
+      "n_train": 635211,
+      "n_test": 162004,
+      "n": 162004,
+      "mae": 0.014657805418200047,
+      "rmse": 0.02327420676866544,
+      "r2": 0.9904801711458397,
+      "mae_pct_full_scale": 1.4657805418200047,
+      "median_gap_to_train_frames": 1551.0,
+      "fit_seconds": 11.7
+    },
+    {
+      "split": "block",
+      "inputs": "spectrum (50 PCs)",
+      "model": "ridge (linear)",
+      "n_train": 635211,
+      "n_test": 162004,
+      "n": 162004,
+      "mae": 0.1290940719199851,
+      "rmse": 0.16019290258911337,
+      "r2": 0.5490110455043291,
+      "mae_pct_full_scale": 12.90940719199851,
+      "median_gap_to_train_frames": 1551.0,
+      "fit_seconds": NaN
+    }
+  ],
+  "survey_dc_bias_mae": {
+    "hgb": {
+      "authors": 0.0729,
+      "block": 0.0855,
+      "step": 0.0748
+    },
+    "hgb_settings3": {
+      "authors": 0.0862,
+      "block": 0.0897,
+      "step": 0.0856
+    },
+    "hgb_settings7": {
+      "authors": 0.0204,
+      "block": 0.0241,
+      "step": 0.0203
+    },
+    "hgb_spectra+settings3": {
+      "authors": 0.0181,
+      "block": 0.0198,
+      "step": 0.0173
+    },
+    "mlp": {
+      "authors": 0.0466,
+      "block": 0.0609,
+      "step": 0.0471
+    },
+    "ridge": {
+      "authors": 0.1231,
+      "block": 0.1318,
+      "step": 0.128
+    }
+  },
+  "survey_frames": 49968,
+  "authors_filter_training_frames": 637801
+}

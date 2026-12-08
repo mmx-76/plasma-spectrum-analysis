@@ -1,0 +1,9 @@
+split,inputs,model,n_train,n_test,n,mae,rmse,r2,mae_pct_full_scale,median_gap_to_train_frames,fit_seconds
+authors,"settings only (RF1, RF2, pressure)",gradient boosting,637801,79691,79691,0.081348,0.12568,0.70983,8.1348,2,4
+authors,spectrum (50 PCs),gradient boosting,637801,79691,79691,0.052099,0.070475,0.90876,5.2099,2,13.5
+authors,spectrum + settings,gradient boosting,637801,79691,79691,0.011624,0.019036,0.99334,1.1624,2,12
+authors,spectrum (50 PCs),ridge (linear),637801,79691,79691,0.1285,0.1603,0.52798,12.85,2,
+block,"settings only (RF1, RF2, pressure)",gradient boosting,635211,162004,162004,0.085658,0.1312,0.69747,8.5658,1551,4.4
+block,spectrum (50 PCs),gradient boosting,635211,162004,162004,0.062725,0.086276,0.86918,6.2725,1551,13.3
+block,spectrum + settings,gradient boosting,635211,162004,162004,0.014658,0.023274,0.99048,1.4658,1551,11.7
+block,spectrum (50 PCs),ridge (linear),635211,162004,162004,0.12909,0.16019,0.54901,12.909,1551,

@@ -1,0 +1,429 @@
+{
+  "anchor_lines": 62,
+  "anchors_used": 62,
+  "anchor_span_nm": 757.9,
+  "rms_residual_authors_nm": 0.466,
+  "rms_residual_refit_nm": 0.443,
+  "max_abs_residual_authors_nm": 1.129,
+  "refit_coefficients": [
+    195.46615788804553,
+    0.2866116991663904,
+    4.443791375994329e-06,
+    -1.6856300868957451e-09
+  ],
+  "anchors": [
+    {
+      "gas_mix": "CF4/O2",
+      "species": "O I",
+      "nist_nm": 287.629,
+      "detector_pixel": 317.815
+    },
+    {
+      "gas_mix": "CF4/SF6/O2",
+      "species": "C I",
+      "nist_nm": 296.722,
+      "detector_pixel": 350.715
+    },
+    {
+      "gas_mix": "SF6/O2",
+      "species": "O I",
+      "nist_nm": 329.899,
+      "detector_pixel": 466.512
+    },
+    {
+      "gas_mix": "CF4/O2",
+      "species": "O I",
+      "nist_nm": 332.621,
+      "detector_pixel": 475.96
+    },
+    {
+      "gas_mix": "CF4/O2",
+      "species": "C I",
+      "nist_nm": 362.561,
+      "detector_pixel": 580.293
+    },
+    {
+      "gas_mix": "CF4/O2",
+      "species": "C I",
+      "nist_nm": 403.18,
+      "detector_pixel": 722.202
+    },
+    {
+      "gas_mix": "CF4/SF6/O2",
+      "species": "O I",
+      "nist_nm": 405.477,
+      "detector_pixel": 725.226
+    },
+    {
+      "gas_mix": "SF6/O2",
+      "species": "O I",
+      "nist_nm": 406.951,
+      "detector_pixel": 735.628
+    },
+    {
+      "gas_mix": "CF4/O2",
+      "species": "C I",
+      "nist_nm": 421.234,
+      "detector_pixel": 777.106
+    },
+    {
+      "gas_mix": "Ar/O2",
+      "species": "O I",
+      "nist_nm": 421.709,
+      "detector_pixel": 781.042
+    },
+    {
+      "gas_mix": "CF4/O2",
+      "species": "C I",
+      "nist_nm": 437.138,
+      "detector_pixel": 838.834
+    },
+    {
+      "gas_mix": "SF6/O2",
+      "species": "S I",
+      "nist_nm": 450.731,
+      "detector_pixel": 883.02
+    },
+    {
+      "gas_mix": "CF4/O2",
+      "species": "C I",
+      "nist_nm": 470.17,
+      "detector_pixel": 949.561
+    },
+    {
+      "gas_mix": "CF4/O2",
+      "species": "O I",
+      "nist_nm": 513.114,
+      "detector_pixel": 1096.79
+    },
+    {
+      "gas_mix": "CF4/O2",
+      "species": "C I",
+      "nist_nm": 557.73,
+      "detector_pixel": 1252.733
+    },
+    {
+      "gas_mix": "O2",
+      "species": "O I",
+      "nist_nm": 557.734,
+      "detector_pixel": 1254.699
+    },
+    {
+      "gas_mix": "CF4/O2",
+      "species": "C I",
+      "nist_nm": 566.895,
+      "detector_pixel": 1283.826
+    },
+    {
+      "gas_mix": "CF4/SF6/O2",
+      "species": "C I",
+      "nist_nm": 569.311,
+      "detector_pixel": 1293.58
+    },
+    {
+      "gas_mix": "CF4/O2",
+      "species": "C I",
+      "nist_nm": 578.784,
+      "detector_pixel": 1320.118
+    },
+    {
+      "gas_mix": "CF4/O2",
+      "species": "F I",
+      "nist_nm": 623.965,
+      "detector_pixel": 1479.08
+    },
+    {
+      "gas_mix": "SF6/O2",
+      "species": "F I",
+      "nist_nm": 634.851,
+      "detector_pixel": 1516.89
+    },
+    {
+      "gas_mix": "SF6/O2",
+      "species": "S I",
+      "nist_nm": 653.857,
+      "detector_pixel": 1582.649
+    },
+    {
+      "gas_mix": "Ar/O2",
+      "species": "Ar I",
+      "nist_nm": 675.283,
+      "detector_pixel": 1657.421
+    },
+    {
+      "gas_mix": "CF4/SF6/O2",
+      "species": "C I",
+      "nist_nm": 675.41,
+      "detector_pixel": 1658.899
+    },
+    {
+      "gas_mix": "SF6/O2",
+      "species": "F I",
+      "nist_nm": 683.426,
+      "detector_pixel": 1685.768
+    },
+    {
+      "gas_mix": "CF4/O2",
+      "species": "F I",
+      "nist_nm": 685.603,
+      "detector_pixel": 1693.082
+    },
+    {
+      "gas_mix": "Ar",
+      "species": "Ar I",
+      "nist_nm": 696.543,
+      "detector_pixel": 1732.272
+    },
+    {
+      "gas_mix": "CF4/O2",
+      "species": "O I",
+      "nist_nm": 700.223,
+      "detector_pixel": 1744.191
+    },
+    {
+      "gas_mix": "CF4/O2",
+      "species": "F I",
+      "nist_nm": 703.747,
+      "detector_pixel": 1756.426
+    },
+    {
+      "gas_mix": "Ar",
+      "species": "Ar I",
+      "nist_nm": 706.722,
+      "detector_pixel": 1767.877
+    },
+    {
+      "gas_mix": "SF6/O2",
+      "species": "F I",
+      "nist_nm": 712.789,
+      "detector_pixel": 1788.378
+    },
+    {
+      "gas_mix": "Ar",
+      "species": "Ar I",
+      "nist_nm": 714.704,
+      "detector_pixel": 1795.787
+    },
+    {
+      "gas_mix": "CF4/O2",
+      "species": "F I",
+      "nist_nm": 720.236,
+      "detector_pixel": 1814.137
+    },
+    {
+      "gas_mix": "CF4/SF6/O2",
+      "species": "C I",
+      "nist_nm": 724.132,
+      "detector_pixel": 1828.842
+    },
+    {
+      "gas_mix": "Ar",
+      "species": "Ar I",
+      "nist_nm": 727.294,
+      "detector_pixel": 1839.89
+    },
+    {
+      "gas_mix": "CF4/O2",
+      "species": "F I",
+      "nist_nm": 731.102,
+      "detector_pixel": 1852.178
+    },
+    {
+      "gas_mix": "CF4/O2",
+      "species": "F I",
+      "nist_nm": 733.196,
+      "detector_pixel": 1859.491
+    },
+    {
+      "gas_mix": "Ar",
+      "species": "Ar I",
+      "nist_nm": 738.398,
+      "detector_pixel": 1878.827
+    },
+    {
+      "gas_mix": "CF4/O2",
+      "species": "F I",
+      "nist_nm": 739.869,
+      "detector_pixel": 1882.982
+    },
+    {
+      "gas_mix": "CF4/O2",
+      "species": "F I",
+      "nist_nm": 742.564,
+      "detector_pixel": 1892.383
+    },
+    {
+      "gas_mix": "CF4/O2",
+      "species": "F I",
+      "nist_nm": 755.224,
+      "detector_pixel": 1936.976
+    },
+    {
+      "gas_mix": "CF4/O2",
+      "species": "F I",
+      "nist_nm": 757.338,
+      "detector_pixel": 1944.393
+    },
+    {
+      "gas_mix": "CF4/O2",
+      "species": "F I",
+      "nist_nm": 760.717,
+      "detector_pixel": 1956.189
+    },
+    {
+      "gas_mix": "Ar",
+      "species": "Ar I",
+      "nist_nm": 763.511,
+      "detector_pixel": 1967.107
+    },
+    {
+      "gas_mix": "Ar",
+      "species": "Ar I",
+      "nist_nm": 772.376,
+      "detector_pixel": 1998.442
+    },
+    {
+      "gas_mix": "CF4/O2",
+      "species": "F I",
+      "nist_nm": 775.47,
+      "detector_pixel": 2008.245
+    },
+    {
+      "gas_mix": "CF4/O2",
+      "species": "F I",
+      "nist_nm": 780.022,
+      "detector_pixel": 2024.297
+    },
+    {
+      "gas_mix": "Ar",
+      "species": "Ar I",
+      "nist_nm": 794.818,
+      "detector_pixel": 2077.607
+    },
+    {
+      "gas_mix": "Ar",
+      "species": "Ar I",
+      "nist_nm": 826.452,
+      "detector_pixel": 2189.732
+    },
+    {
+      "gas_mix": "Ar",
+      "species": "Ar I",
+      "nist_nm": 840.821,
+      "detector_pixel": 2240.927
+    },
+    {
+      "gas_mix": "Ar",
+      "species": "Ar I",
+      "nist_nm": 842.465,
+      "detector_pixel": 2246.618
+    },
+    {
+      "gas_mix": "Ar",
+      "species": "Ar I",
+      "nist_nm": 852.144,
+      "detector_pixel": 2281.152
+    },
+    {
+      "gas_mix": "CF4/SF6/O2",
+      "species": "C I",
+      "nist_nm": 857.7,
+      "detector_pixel": 2303.059
+    },
+    {
+      "gas_mix": "Ar",
+      "species": "Ar I",
+      "nist_nm": 866.794,
+      "detector_pixel": 2333.433
+    },
+    {
+      "gas_mix": "SF6/O2",
+      "species": "S I",
+      "nist_nm": 903.592,
+      "detector_pixel": 2464.832
+    },
+    {
+      "gas_mix": "Ar",
+      "species": "Ar I",
+      "nist_nm": 912.297,
+      "detector_pixel": 2496.558
+    },
+    {
+      "gas_mix": "SF6/O2",
+      "species": "S I",
+      "nist_nm": 921.285,
+      "detector_pixel": 2528.175
+    },
+    {
+      "gas_mix": "CF4/SF6/O2",
+      "species": "C I",
+      "nist_nm": 940.573,
+      "detector_pixel": 2600.331
+    },
+    {
+      "gas_mix": "Ar",
+      "species": "Ar I",
+      "nist_nm": 965.779,
+      "detector_pixel": 2689.739
+    },
+    {
+      "gas_mix": "Ar",
+      "species": "Ar I",
+      "nist_nm": 978.45,
+      "detector_pixel": 2735.701
+    },
+    {
+      "gas_mix": "CF4/O2",
+      "species": "C I",
+      "nist_nm": 1013.261,
+      "detector_pixel": 2865.995
+    },
+    {
+      "gas_mix": "SF6/O2",
+      "species": "S I",
+      "nist_nm": 1045.544,
+      "detector_pixel": 2980.434
+    }
+  ],
+  "adopted": "authors",
+  "offset_by_gas_mix_nm": {
+    "Ar": -0.029,
+    "O2": 0.349,
+    "Ar/O2": -0.268,
+    "CF4/O2": -0.369,
+    "SF6/O2": -0.244,
+    "CF4/SF6/O2": -0.37
+  },
+  "fwhm_nm_of_strongest_line": {
+    "Ar": {
+      "line_nm": 811.59,
+      "fwhm_nm": 1.47,
+      "pixel_spacing_nm": 0.288
+    },
+    "O2": {
+      "line_nm": 777.33,
+      "fwhm_nm": 1.35,
+      "pixel_spacing_nm": 0.288
+    },
+    "Ar/O2": {
+      "line_nm": 811.31,
+      "fwhm_nm": 0.94,
+      "pixel_spacing_nm": 0.288
+    },
+    "CF4/O2": {
+      "line_nm": 777.05,
+      "fwhm_nm": 1.01,
+      "pixel_spacing_nm": 0.288
+    },
+    "SF6/O2": {
+      "line_nm": 777.05,
+      "fwhm_nm": 0.98,
+      "pixel_spacing_nm": 0.288
+    },
+    "CF4/SF6/O2": {
+      "line_nm": 777.05,
+      "fwhm_nm": 0.96,
+      "pixel_spacing_nm": 0.288
+    }
+  }
+}

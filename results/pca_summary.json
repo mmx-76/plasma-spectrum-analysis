@@ -1,0 +1,229 @@
+{
+  "preprocessing": "per-spectrum background level (10th percentile) subtracted, linear scale",
+  "frames_fitted": 24000,
+  "per_mix": 4000,
+  "explained_variance_ratio": [
+    0.4895,
+    0.2308,
+    0.1249,
+    0.0551,
+    0.0278,
+    0.016,
+    0.0124,
+    0.01,
+    0.0082,
+    0.0049,
+    0.0042,
+    0.0032,
+    0.0023,
+    0.0016,
+    0.0015,
+    0.0012,
+    0.001,
+    0.0008,
+    0.0006,
+    0.0005
+  ],
+  "cumulative": [
+    0.4895,
+    0.7203,
+    0.8452,
+    0.9002,
+    0.928,
+    0.944,
+    0.9564,
+    0.9664,
+    0.9746,
+    0.9795,
+    0.9837,
+    0.9869,
+    0.9892,
+    0.9908,
+    0.9923,
+    0.9936,
+    0.9945,
+    0.9953,
+    0.996,
+    0.9964
+  ],
+  "components_for_95pct": 7,
+  "components_for_99pct": 14,
+  "within_mix": [
+    {
+      "gas_mix": "Ar",
+      "frames": 4000,
+      "naive_pc1_variance": 0.755,
+      "naive_pc1_rho_with_background": 0.996,
+      "naive_pc1_best_setting": "ar_flow",
+      "naive_pc1_best_rho": 0.04,
+      "pc1_variance": 0.497,
+      "pc2_variance": 0.334,
+      "pc3_variance": 0.113,
+      "pc1_tracks": "icp_power",
+      "pc2_tracks": "pressure",
+      "pc3_tracks": "pressure",
+      "pc1_rho": 0.864,
+      "pc2_rho": -0.341,
+      "pc3_rho": -0.784
+    },
+    {
+      "gas_mix": "O2",
+      "frames": 4000,
+      "naive_pc1_variance": 0.611,
+      "naive_pc1_rho_with_background": 0.97,
+      "naive_pc1_best_setting": "table_power",
+      "naive_pc1_best_rho": 0.107,
+      "pc1_variance": 0.643,
+      "pc2_variance": 0.256,
+      "pc3_variance": 0.064,
+      "pc1_tracks": "pressure",
+      "pc2_tracks": "icp_power",
+      "pc3_tracks": "table_power",
+      "pc1_rho": 0.698,
+      "pc2_rho": -0.753,
+      "pc3_rho": -0.392
+    },
+    {
+      "gas_mix": "Ar/O2",
+      "frames": 4000,
+      "naive_pc1_variance": 0.372,
+      "naive_pc1_rho_with_background": 0.325,
+      "naive_pc1_best_setting": "o2_fraction",
+      "naive_pc1_best_rho": -0.592,
+      "pc1_variance": 0.532,
+      "pc2_variance": 0.237,
+      "pc3_variance": 0.118,
+      "pc1_tracks": "o2_fraction",
+      "pc2_tracks": "pressure",
+      "pc3_tracks": "pressure",
+      "pc1_rho": -0.703,
+      "pc2_rho": 0.591,
+      "pc3_rho": -0.509
+    },
+    {
+      "gas_mix": "CF4/O2",
+      "frames": 4000,
+      "naive_pc1_variance": 0.896,
+      "naive_pc1_rho_with_background": 0.72,
+      "naive_pc1_best_setting": "o2_fraction",
+      "naive_pc1_best_rho": -0.942,
+      "pc1_variance": 0.804,
+      "pc2_variance": 0.067,
+      "pc3_variance": 0.041,
+      "pc1_tracks": "o2_fraction",
+      "pc2_tracks": "pressure",
+      "pc3_tracks": "pressure",
+      "pc1_rho": -0.943,
+      "pc2_rho": 0.506,
+      "pc3_rho": -0.274
+    },
+    {
+      "gas_mix": "SF6/O2",
+      "frames": 4000,
+      "naive_pc1_variance": 0.815,
+      "naive_pc1_rho_with_background": -0.028,
+      "naive_pc1_best_setting": "o2_fraction",
+      "naive_pc1_best_rho": -0.847,
+      "pc1_variance": 0.686,
+      "pc2_variance": 0.139,
+      "pc3_variance": 0.069,
+      "pc1_tracks": "o2_fraction",
+      "pc2_tracks": "pressure",
+      "pc3_tracks": "icp_power",
+      "pc1_rho": -0.916,
+      "pc2_rho": 0.493,
+      "pc3_rho": 0.615
+    },
+    {
+      "gas_mix": "CF4/SF6/O2",
+      "frames": 4000,
+      "naive_pc1_variance": 0.632,
+      "naive_pc1_rho_with_background": 0.181,
+      "naive_pc1_best_setting": "sf6_flow",
+      "naive_pc1_best_rho": 0.582,
+      "pc1_variance": 0.456,
+      "pc2_variance": 0.4,
+      "pc3_variance": 0.06,
+      "pc1_tracks": "o2_flow",
+      "pc2_tracks": "icp_power",
+      "pc3_tracks": "icp_power",
+      "pc1_rho": -0.79,
+      "pc2_rho": -0.403,
+      "pc3_rho": 0.695
+    }
+  ],
+  "background_offset": [
+    {
+      "gas_mix": "Ar",
+      "steps": 10000,
+      "background_median_pct_of_peak": 0.57,
+      "background_p5_p95_pct": [
+        0.428,
+        0.76
+      ],
+      "share_of_variance_between_steps": 0.903,
+      "lag1_autocorr_of_step_level": 0.452,
+      "cv_r2_from_logged_settings": -0.122
+    },
+    {
+      "gas_mix": "O2",
+      "steps": 10000,
+      "background_median_pct_of_peak": 0.539,
+      "background_p5_p95_pct": [
+        0.397,
+        0.744
+      ],
+      "share_of_variance_between_steps": 0.819,
+      "lag1_autocorr_of_step_level": 0.082,
+      "cv_r2_from_logged_settings": 0.055
+    },
+    {
+      "gas_mix": "Ar/O2",
+      "steps": 30000,
+      "background_median_pct_of_peak": 0.558,
+      "background_p5_p95_pct": [
+        0.373,
+        0.766
+      ],
+      "share_of_variance_between_steps": 0.7,
+      "lag1_autocorr_of_step_level": 0.184,
+      "cv_r2_from_logged_settings": 0.222
+    },
+    {
+      "gas_mix": "CF4/O2",
+      "steps": 44993,
+      "background_median_pct_of_peak": 0.665,
+      "background_p5_p95_pct": [
+        0.402,
+        1.539
+      ],
+      "share_of_variance_between_steps": 0.944,
+      "lag1_autocorr_of_step_level": 0.805,
+      "cv_r2_from_logged_settings": 0.801
+    },
+    {
+      "gas_mix": "SF6/O2",
+      "steps": 65395,
+      "background_median_pct_of_peak": 0.568,
+      "background_p5_p95_pct": [
+        0.379,
+        0.82
+      ],
+      "share_of_variance_between_steps": 0.814,
+      "lag1_autocorr_of_step_level": 0.471,
+      "cv_r2_from_logged_settings": 0.299
+    },
+    {
+      "gas_mix": "CF4/SF6/O2",
+      "steps": 2096,
+      "background_median_pct_of_peak": 0.612,
+      "background_p5_p95_pct": [
+        0.432,
+        0.896
+      ],
+      "share_of_variance_between_steps": 0.796,
+      "lag1_autocorr_of_step_level": 0.319,
+      "cv_r2_from_logged_settings": 0.127
+    }
+  ]
+}

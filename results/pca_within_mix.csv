@@ -1,0 +1,7 @@
+gas_mix,frames,naive_pc1_variance,naive_pc1_rho_with_background,naive_pc1_best_setting,naive_pc1_best_rho,pc1_variance,pc2_variance,pc3_variance,pc1_tracks,pc2_tracks,pc3_tracks,pc1_rho,pc2_rho,pc3_rho
+Ar,4000,0.755,0.996,ar_flow,0.04,0.497,0.334,0.113,icp_power,pressure,pressure,0.864,-0.341,-0.784
+O2,4000,0.611,0.97,table_power,0.107,0.643,0.256,0.064,pressure,icp_power,table_power,0.698,-0.753,-0.392
+Ar/O2,4000,0.372,0.325,o2_fraction,-0.592,0.532,0.237,0.118,o2_fraction,pressure,pressure,-0.703,0.591,-0.509
+CF4/O2,4000,0.896,0.72,o2_fraction,-0.942,0.804,0.067,0.041,o2_fraction,pressure,pressure,-0.943,0.506,-0.274
+SF6/O2,4000,0.815,-0.028,o2_fraction,-0.847,0.686,0.139,0.069,o2_fraction,pressure,icp_power,-0.916,0.493,0.615
+CF4/SF6/O2,4000,0.632,0.181,sf6_flow,0.582,0.456,0.4,0.06,o2_flow,icp_power,icp_power,-0.79,-0.403,0.695

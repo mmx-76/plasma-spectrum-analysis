@@ -1,0 +1,4 @@
+scheme,model,n,folds,accuracy,balanced_accuracy,macro_f1,steps_on_both_sides
+authors,logistic,4831,1,1,1,1,0
+step,logistic,49968,5,0.99994,0.99972,0.99984,0
+block,logistic,49968,5,0.99606,0.95439,0.97122,0

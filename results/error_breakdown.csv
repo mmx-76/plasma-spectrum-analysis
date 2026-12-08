@@ -1,0 +1,115 @@
+scheme,target,subset,n,mae
+step,icp_power,transition frame (pos 0),9968,115.13
+step,icp_power,steady frames (pos 1-4),40000,106.98
+step,icp_power,Ar,3235,124.17
+step,icp_power,O2,3265,131.15
+step,icp_power,Ar/O2,9033,113.31
+step,icp_power,CF4/O2,13789,106.09
+step,icp_power,SF6/O2,20007,101.73
+step,icp_power,CF4/SF6/O2,639,117.61
+step,table_power,transition frame (pos 0),9968,59.276
+step,table_power,steady frames (pos 1-4),40000,57.404
+step,table_power,Ar,3235,53.745
+step,table_power,O2,3265,77.59
+step,table_power,Ar/O2,9033,75.962
+step,table_power,CF4/O2,13789,52.935
+step,table_power,SF6/O2,20007,49.323
+step,table_power,CF4/SF6/O2,639,89.107
+step,pressure,transition frame (pos 0),9968,3.5567
+step,pressure,steady frames (pos 1-4),40000,3.2829
+step,pressure,Ar,3235,2.9072
+step,pressure,O2,3265,6.2513
+step,pressure,Ar/O2,9033,4.0101
+step,pressure,CF4/O2,13789,2.8439
+step,pressure,SF6/O2,20007,2.9921
+step,pressure,CF4/SF6/O2,639,2.5879
+step,dc_bias,transition frame (pos 0),9802,0.081069
+step,dc_bias,steady frames (pos 1-4),39239,0.07324
+step,dc_bias,Ar,3235,0.042737
+step,dc_bias,O2,3265,0.079627
+step,dc_bias,Ar/O2,9033,0.086139
+step,dc_bias,CF4/O2,13063,0.064029
+step,dc_bias,SF6/O2,19821,0.079773
+step,dc_bias,CF4/SF6/O2,624,0.11956
+step,ar_flow,transition frame (pos 0),2436,8.6303
+step,ar_flow,steady frames (pos 1-4),9832,8.1207
+step,ar_flow,Ar,3235,9.6152
+step,ar_flow,Ar/O2,9033,7.7229
+step,o2_flow,transition frame (pos 0),9321,4.7284
+step,o2_flow,steady frames (pos 1-4),37412,4.2232
+step,o2_flow,O2,3265,6.6065
+step,o2_flow,Ar/O2,9033,6.419
+step,o2_flow,CF4/O2,13789,3.2424
+step,o2_flow,SF6/O2,20007,3.8015
+step,o2_flow,CF4/SF6/O2,639,2.7395
+step,cf4_flow,transition frame (pos 0),2884,4.7152
+step,cf4_flow,steady frames (pos 1-4),11544,3.7224
+step,cf4_flow,CF4/O2,13789,4.0448
+step,cf4_flow,CF4/SF6/O2,639,1.2455
+step,sf6_flow,transition frame (pos 0),4122,3.1741
+step,sf6_flow,steady frames (pos 1-4),16524,2.6835
+step,sf6_flow,SF6/O2,20007,2.7951
+step,sf6_flow,CF4/SF6/O2,639,2.3523
+step,o2_fraction,transition frame (pos 0),8668,0.036918
+step,o2_fraction,steady frames (pos 1-4),34800,0.022386
+step,o2_fraction,Ar/O2,9033,0.028615
+step,o2_fraction,CF4/O2,13789,0.021392
+step,o2_fraction,SF6/O2,20007,0.026693
+step,o2_fraction,CF4/SF6/O2,639,0.018054
+block,icp_power,transition frame (pos 0),9968,137.2
+block,icp_power,steady frames (pos 1-4),40000,132.68
+block,icp_power,Ar,3235,142.61
+block,icp_power,O2,3265,180.05
+block,icp_power,Ar/O2,9033,132.88
+block,icp_power,CF4/O2,13789,123.14
+block,icp_power,SF6/O2,20007,130.22
+block,icp_power,CF4/SF6/O2,639,190.75
+block,table_power,transition frame (pos 0),9968,64.828
+block,table_power,steady frames (pos 1-4),40000,63.98
+block,table_power,Ar,3235,61.453
+block,table_power,O2,3265,84.556
+block,table_power,Ar/O2,9033,78.847
+block,table_power,CF4/O2,13789,60.756
+block,table_power,SF6/O2,20007,54.347
+block,table_power,CF4/SF6/O2,639,145.85
+block,pressure,transition frame (pos 0),9968,4.6163
+block,pressure,steady frames (pos 1-4),40000,4.4236
+block,pressure,Ar,3235,4.0755
+block,pressure,O2,3265,8.7109
+block,pressure,Ar/O2,9033,5.099
+block,pressure,CF4/O2,13789,3.6485
+block,pressure,SF6/O2,20007,4.0678
+block,pressure,CF4/SF6/O2,639,5.6061
+block,dc_bias,transition frame (pos 0),9802,0.090922
+block,dc_bias,steady frames (pos 1-4),39239,0.084098
+block,dc_bias,Ar,3235,0.050946
+block,dc_bias,O2,3265,0.085731
+block,dc_bias,Ar/O2,9033,0.090229
+block,dc_bias,CF4/O2,13063,0.074097
+block,dc_bias,SF6/O2,19821,0.092383
+block,dc_bias,CF4/SF6/O2,624,0.21208
+block,ar_flow,transition frame (pos 0),2436,14.057
+block,ar_flow,steady frames (pos 1-4),9832,13.968
+block,ar_flow,Ar,3235,22.415
+block,ar_flow,Ar/O2,9033,10.967
+block,o2_flow,transition frame (pos 0),9321,5.8739
+block,o2_flow,steady frames (pos 1-4),37412,5.5127
+block,o2_flow,O2,3265,7.7269
+block,o2_flow,Ar/O2,9033,7.794
+block,o2_flow,CF4/O2,13789,4.1004
+block,o2_flow,SF6/O2,20007,5.1802
+block,o2_flow,CF4/SF6/O2,639,8.1087
+block,cf4_flow,transition frame (pos 0),2884,6.6692
+block,cf4_flow,steady frames (pos 1-4),11544,5.8226
+block,cf4_flow,CF4/O2,13789,5.9519
+block,cf4_flow,CF4/SF6/O2,639,6.8531
+block,sf6_flow,transition frame (pos 0),4122,4.6527
+block,sf6_flow,steady frames (pos 1-4),16524,4.2842
+block,sf6_flow,SF6/O2,20007,4.3706
+block,sf6_flow,CF4/SF6/O2,639,3.9552
+block,o2_fraction,transition frame (pos 0),8668,0.038788
+block,o2_fraction,steady frames (pos 1-4),34800,0.025529
+block,o2_fraction,Ar/O2,9033,0.030669
+block,o2_fraction,CF4/O2,13789,0.023474
+block,o2_fraction,SF6/O2,20007,0.029722
+block,o2_fraction,CF4/SF6/O2,639,0.045784
