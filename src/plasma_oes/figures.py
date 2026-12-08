@@ -405,7 +405,7 @@ def fig_dc_bias_comparison(ctx, out: Path) -> Path | None:
         ax.grid(axis="x", visible=False)
         ax.legend(loc="upper right", fontsize=7.5)
         _title(fig, "DC-bias prediction: comparison with the authors' published numbers",
-               "Same filter (DC bias < 1.0) and the same train / test frames as the authors. "
+               "Same filter as the authors (DC bias < 1.0); the orange bars also use their train / test frames. "
                "The authors' settings-only figure is a validation MAE.")
         fig.subplots_adjust(top=0.85)
         return _save(fig, out)
