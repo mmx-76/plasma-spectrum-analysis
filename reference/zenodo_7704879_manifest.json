@@ -1,0 +1,78 @@
+{
+  "record_id": "7704879",
+  "doi": "10.5281/zenodo.7704879",
+  "title": "Data-driven plasma modelling: Fluorocarbon ICP data set",
+  "version": "1.0",
+  "license": "cc-by-4.0",
+  "creators": [
+    "Daly, Gregory",
+    "Fieldsend, Jonathan",
+    "Hassall, Geoff",
+    "Tabor, Gavin"
+  ],
+  "publication_date": "2023-03-09",
+  "api_url": "https://zenodo.org/api/records/7704879",
+  "note": "Split parts of one multi-block .tar.xz archive. Reassemble with: cat parts > archive.tar.xz",
+  "files": [
+    {
+      "key": "generative_model-fluorocarbon_data_set.tar.xz00",
+      "size": 4882411252,
+      "md5": "b5d4d52e503860d4b1ddd0d2c7d8fdae",
+      "url": "https://zenodo.org/api/records/7704879/files/generative_model-fluorocarbon_data_set.tar.xz00/content"
+    },
+    {
+      "key": "generative_model-fluorocarbon_data_set.tar.xz01",
+      "size": 4882411252,
+      "md5": "c6ae172fd8190c553886a69568c418e3",
+      "url": "https://zenodo.org/api/records/7704879/files/generative_model-fluorocarbon_data_set.tar.xz01/content"
+    },
+    {
+      "key": "generative_model-fluorocarbon_data_set.tar.xz02",
+      "size": 4882411252,
+      "md5": "6bb1a614b97df156098f09c76aa952ac",
+      "url": "https://zenodo.org/api/records/7704879/files/generative_model-fluorocarbon_data_set.tar.xz02/content"
+    },
+    {
+      "key": "generative_model-fluorocarbon_data_set.tar.xz03",
+      "size": 4882411252,
+      "md5": "f9f67e366d194e86ee84525ad7f13f22",
+      "url": "https://zenodo.org/api/records/7704879/files/generative_model-fluorocarbon_data_set.tar.xz03/content"
+    },
+    {
+      "key": "generative_model-fluorocarbon_data_set.tar.xz04",
+      "size": 4882411252,
+      "md5": "041429aa3c7e1c5e0de8737cf82bbc23",
+      "url": "https://zenodo.org/api/records/7704879/files/generative_model-fluorocarbon_data_set.tar.xz04/content"
+    },
+    {
+      "key": "generative_model-fluorocarbon_data_set.tar.xz05",
+      "size": 4882411252,
+      "md5": "f161913c3c8d6d988a0326a5be2e6ff5",
+      "url": "https://zenodo.org/api/records/7704879/files/generative_model-fluorocarbon_data_set.tar.xz05/content"
+    },
+    {
+      "key": "generative_model-fluorocarbon_data_set.tar.xz06",
+      "size": 4882411252,
+      "md5": "64780a70d0f435d6a183da7e29ff0c2a",
+      "url": "https://zenodo.org/api/records/7704879/files/generative_model-fluorocarbon_data_set.tar.xz06/content"
+    },
+    {
+      "key": "generative_model-fluorocarbon_data_set.tar.xz07",
+      "size": 4882411252,
+      "md5": "1c204d176a6fb1f67db0da6fc6164ba2",
+      "url": "https://zenodo.org/api/records/7704879/files/generative_model-fluorocarbon_data_set.tar.xz07/content"
+    },
+    {
+      "key": "generative_model-fluorocarbon_data_set.tar.xz08",
+      "size": 4882411252,
+      "md5": "1657a470be029b385e2ca4e3a9218a4c",
+      "url": "https://zenodo.org/api/records/7704879/files/generative_model-fluorocarbon_data_set.tar.xz08/content"
+    },
+    {
+      "key": "generative_model-fluorocarbon_data_set.tar.xz09",
+      "size": 4882411252,
+      "md5": "95505c24d2e920fd1ed8fbf3b9d01240",
+      "url": "https://zenodo.org/api/records/7704879/files/generative_model-fluorocarbon_data_set.tar.xz09/content"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+[project]
+name = "plasma-oes"
+version = "1.0.0"
+description = "How much does an optical emission spectrum tell you about an ICP etch plasma?"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-q"

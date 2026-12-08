@@ -1,0 +1,25 @@
+# Data never goes in git (49 GB raw archive + extracted arrays)
+data/
+*.tar.xz*
+*.npy
+*.npz
+!tests/fixtures/*.npz
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local scratch
+scratch/
+*.log
