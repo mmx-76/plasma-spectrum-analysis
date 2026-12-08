@@ -10,7 +10,7 @@ It reproduces everything the pipeline relies on:
 * spectra on the real 3072-pixel wavelength axis, built from real atomic lines
   (Ar I, O I, F I, S I, H I, C I, N I) plus two broad molecular bands, with
   intensities that follow plausible trends and photon + read noise;
-* a frame-level random train/val/test split like the authors';
+* a random train/val/test split over whole recipe steps, like the authors';
 * the same tar layout, packed as a multi-block .xz split into equal parts,
   with a manifest of md5 sums.
 
@@ -163,7 +163,8 @@ def make_archive(out_dir: Path, *, n_steps: int = 1200, seed: int = 0, n_parts: 
     full = simulate_log(n_steps, rng)
     spectra = simulate_spectra(full, rng)
     n = len(full)
-    split = rng.choice(["train", "val", "test"], size=n, p=[0.8, 0.1, 0.1])
+    step_split = rng.choice(["train", "val", "test"], size=n // 5 + 1, p=[0.8, 0.1, 0.1])
+    split = step_split[full["index"].to_numpy() // 5]       # whole 5-frame steps, as in the real split
     tools = full[list(TOOL_COLUMNS)].to_numpy(dtype=np.float64, copy=True)
     flows = tools[:, 3:7]
     tools[:, 3:7] = np.where(flows < 0.01, 0.0, flows)            # deadband, as in the real tool.npy

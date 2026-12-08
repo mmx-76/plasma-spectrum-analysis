@@ -37,7 +37,7 @@ def parse_args(argv=None):
     ap.add_argument("--workers", type=int, help="processes for extraction (default: CPUs - 1, max 12)")
     ap.add_argument("--connections", type=int, default=8, help="parallel HTTP connections (default 8)")
     ap.add_argument("--max-steps", type=int, default=None,
-                    help="recipe steps used for modelling (default 20000 real / all synthetic)")
+                    help="recipe steps used for modelling (default 10000 real / all synthetic)")
     ap.add_argument("--seed", type=int, default=0)
     return ap.parse_args(argv)
 

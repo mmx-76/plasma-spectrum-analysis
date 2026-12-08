@@ -37,7 +37,7 @@ class Context:
             mode, root = "full", base.root
         paths = DataPaths(root).ensure()
         out = Path(args.out_dir) if args.out_dir else (repo_root if mode == "full" else root / "outputs")
-        max_steps = args.max_steps if args.max_steps is not None else (None if mode == "synthetic" else 20000)
+        max_steps = args.max_steps if args.max_steps is not None else (None if mode == "synthetic" else 10000)
         return cls(mode, paths, out.resolve(), args.sample, args.workers, args.connections, max_steps, args.seed)
 
     # output folders -------------------------------------------------------
